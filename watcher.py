@@ -1,4 +1,5 @@
 import json
+import os
 import time
 from datetime import datetime
 
@@ -130,6 +131,20 @@ def main():
     ]
 
     # ==================================================
+    # GITHUB ACTIONS / BOUNDED RUN CONFIGURATION
+    #
+    # MAX_CHECKS = 0  -> unlimited
+    # MAX_CHECKS = 2  -> run exactly 2 checks
+    # ==================================================
+
+    max_checks = int(
+        os.getenv(
+            "MAX_CHECKS",
+            "0",
+        )
+    )
+
+    # ==================================================
     # CURRENT CONFIGURATION IDENTITY
     # ==================================================
 
@@ -175,14 +190,30 @@ def main():
         f"Interval:    {poll_interval}s"
     )
 
+    if max_checks > 0:
+
+        print(
+            f"Max checks:  {max_checks}"
+        )
+
+    else:
+
+        print(
+            "Max checks:  unlimited"
+        )
+
     # ==================================================
-    # CREATE CLIENTS
+    # CREATE BOOKMYSHOW CLIENT
     # ==================================================
 
     client = BookMyShowClient(
         event_code=event_code,
         date_code=date_code,
     )
+
+    # ==================================================
+    # CREATE TELEGRAM NOTIFIER
+    # ==================================================
 
     notifier = TelegramNotifier()
 
@@ -251,10 +282,18 @@ def main():
         }
 
     # ==================================================
+    # CHECK COUNTER
+    # ==================================================
+
+    check_count = 0
+
+    # ==================================================
     # POLLING LOOP
     # ==================================================
 
     while True:
+
+        check_count += 1
 
         now = datetime.now().strftime(
             "%Y-%m-%d %H:%M:%S"
@@ -427,10 +466,51 @@ def main():
                 )
 
             # ==================================================
-            # 9. WAIT
+            # 9. CHECK WHETHER THIS WAS THE LAST CHECK
+            # ==================================================
+
+            if (
+                max_checks > 0
+                and check_count >= max_checks
+            ):
+
+                print()
+                print(
+                    f"Completed "
+                    f"{check_count} checks."
+                )
+
+                print(
+                    "Maximum checks reached."
+                )
+
+                print(
+                    "Watcher exiting cleanly."
+                )
+
+                break
+
+            # ==================================================
+            # 10. WAIT FOR NEXT CHECK
             # ==================================================
 
             print()
+
+            if max_checks > 0:
+
+                print(
+                    f"Check "
+                    f"{check_count}/"
+                    f"{max_checks}"
+                )
+
+            else:
+
+                print(
+                    f"Check "
+                    f"{check_count}"
+                )
+
             print(
                 f"Next check in "
                 f"{poll_interval} seconds..."
@@ -454,7 +534,7 @@ def main():
             break
 
         # ==================================================
-        # ANY OTHER ERROR
+        # API / PARSER / OTHER ERROR
         # ==================================================
 
         except Exception as exc:
