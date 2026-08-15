@@ -1,0 +1,28 @@
+{
+  "config": {
+    "event_code": "ET00510230",
+    "date_code": "20260814",
+    "language": "telugu",
+    "theatre": "INOX: Prism Mall, Hyderabad"
+  },
+  "theatre_found": true,
+  "theatre_name": "INOX: Prism Mall, Hyderabad",
+  "venue_code": "IPRS",
+  "showtimes": {
+    "07:40 PM": {
+      "session_id": "16539",
+      "availability_status": 1,
+      "availability": "ALMOST FULL"
+    },
+    "10:40 PM": {
+      "session_id": "16568",
+      "availability_status": 1,
+      "availability": "ALMOST FULL"
+    },
+    "11:00 PM": {
+      "session_id": "16540",
+      "availability_status": 1,
+      "availability": "ALMOST FULL"
+    }
+  }
+}
