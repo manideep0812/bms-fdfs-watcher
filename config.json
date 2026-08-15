@@ -1,0 +1,14 @@
+{
+  "movie": {
+    "name": "Vishwanath and Sons",
+    "event_code": "ET00510230",
+    "date_code": "20260814",
+    "language": "telugu"
+  },
+  "theatre": {
+    "name": "INOX: Prism Mall, Hyderabad"
+  },
+  "polling": {
+    "interval_seconds": 30
+  }
+}
